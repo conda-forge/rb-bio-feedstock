@@ -1,0 +1,59 @@
+schema_version: 1
+
+context:
+  name: bio
+  version: "2.0.6"
+  ruby_min: "3.3"
+
+package:
+  name: rb-bio
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: e2c39b0c30967457b9b636ede3e567b00ec06ca1752b7d27135b7b2762df05f1
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/bio.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r bio -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r bio -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/bio
+  license: Ruby OR BSD-2-Clause
+  license_file:
+    - ${{ name }}-${{ version }}/BSDL
+    - ${{ name }}-${{ version }}/COPYING
+  summary: BioRuby is an open source Ruby library for developing bioinformatics software.
+  documentation: https://www.rubydoc.info/gems/bio
+  repository: https://github.com/bioruby/bioruby
+
+extra:
+  recipe-maintainers:
+    - kozo2
+    - sodre
+    - conda-forge/ruby
